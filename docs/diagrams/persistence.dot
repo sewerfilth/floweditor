@@ -1,0 +1,12 @@
+digraph P {
+  rankdir=LR;
+  node [fontsize=12];
+  Runner [shape=box,label="Runner"];
+  SaveIO [shape=box,label="savegame_io"];
+  FS [shape=folder,label="Filesystem"];
+
+  Runner -> SaveIO [label="export_savegame()/import_savegame()"];
+  SaveIO -> FS [label="atomic_write_json / read (.bak fallback)"];
+  FS -> SaveIO [label="OK / file contents"];
+  SaveIO -> Runner [label="SaveGame object / status"];
+}

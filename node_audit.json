@@ -1,0 +1,2003 @@
+{
+  "generated_at": "2026-01-13T04:02:26.933085+00:00",
+  "include_legacy": false,
+  "kind": "floweditor.node_audit",
+  "node_count": 30,
+  "nodes": [
+    {
+      "canonical_type_name": "flow.boundary",
+      "category": "Flow",
+      "default_payload": {
+        "mode": "start",
+        "return": "default",
+        "tags": []
+      },
+      "description": "Script boundary. Mode=start acts as entry; mode=end acts as return/stop.",
+      "display_name": "Boundary",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "start",
+          "help": "start: behaves like a Start node (script entry).\nend: behaves like an End node (returns/stops).",
+          "key": "mode",
+          "kind": "str",
+          "label": "Mode",
+          "placeholder": "start | end"
+        },
+        {
+          "default": [],
+          "help": "Only used when Mode=start. Lets other nodes select this boundary as an entry via tag.",
+          "key": "tags",
+          "kind": "tags",
+          "label": "Entry Tags",
+          "placeholder": "comma-separated tags"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "flow.boundary"
+    },
+    {
+      "canonical_type_name": "flow.branch",
+      "category": "Flow",
+      "default_payload": {
+        "effects": [],
+        "expr": ""
+      },
+      "description": "Conditional split. If true, follow Out; if false, follow Out2 (fallback to Out when missing).",
+      "display_name": "Branch",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Expression evaluated at runtime.\n\nNotes:\n- You can reference vars by key (e.g. flags.seen_intro).\n- Comparisons: ==, !=, >, >=, <, <= (numeric comparisons require numeric values).",
+          "key": "expr",
+          "kind": "str",
+          "label": "Condition",
+          "placeholder": "e.g. flags.seen_intro OR stats.affinity == 3"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs (before choosing the outgoing edge).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "json",
+          "label": "Effects",
+          "placeholder": "[\n  {\"set\": {\"flags.seen_intro\": true}}\n]"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out2"
+        },
+        {
+          "data_type": "bool",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "condition"
+        }
+      ],
+      "type_name": "flow.branch"
+    },
+    {
+      "canonical_type_name": "flow.invoke",
+      "category": "Flow",
+      "default_payload": {
+        "effects": [],
+        "entry_tag": "",
+        "mode": "call",
+        "return_end_ids": [],
+        "script_id": "",
+        "ui_required": false
+      },
+      "description": "Invokes another script in one of several modes: call (return), jump (no return), precomp (multi-return), open_precomp (blank script= current).",
+      "display_name": "Invoke",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "call",
+          "help": "",
+          "key": "mode",
+          "kind": "str",
+          "label": "Mode",
+          "placeholder": "call | jump | precomp | open_precomp"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "script_id",
+          "kind": "script",
+          "label": "Script",
+          "placeholder": "script id"
+        },
+        {
+          "default": "",
+          "help": "If set, start the target script at a Start/Boundary node whose Entry Tags include this value.",
+          "key": "entry_tag",
+          "kind": "str",
+          "label": "Entry Tag",
+          "placeholder": "optional Start tag"
+        },
+        {
+          "default": [],
+          "help": "Precomp modes only: choose which End nodes count as valid returns.\n\nMapping: the 1st selected End -> 1st outgoing edge, 2nd -> 2nd, etc.",
+          "key": "return_end_ids",
+          "kind": "precomp_returns",
+          "label": "Return Ends",
+          "placeholder": "Select End nodes in the target script (order maps to outgoing edges)."
+        },
+        {
+          "default": false,
+          "help": "",
+          "key": "ui_required",
+          "kind": "bool",
+          "label": "UI Required",
+          "placeholder": ""
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs.\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}\n\nThese are applied before continuing to the next flow node.",
+          "key": "effects",
+          "kind": "effects",
+          "label": "Effects",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "flow.invoke"
+    },
+    {
+      "canonical_type_name": "math.add",
+      "category": "Math",
+      "default_payload": {
+        "a": "",
+        "b": "",
+        "fallback": ""
+      },
+      "description": "Adds A + B as numbers (soft-cast to float).",
+      "display_name": "Add",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "str",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "str",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the operation fails (e.g. non-numeric inputs, division by zero).",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "float",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "math.add"
+    },
+    {
+      "canonical_type_name": "math.compare",
+      "category": "Math",
+      "default_payload": {
+        "a": "",
+        "b": "",
+        "op": "=="
+      },
+      "description": "Compares A and B and outputs a bool.",
+      "display_name": "Compare",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "==",
+          "help": "For >,>=,<,<= both sides are compared numerically (soft-cast to float).",
+          "key": "op",
+          "kind": "str",
+          "label": "Operator",
+          "placeholder": "== | != | > | >= | < | <="
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "str",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "str",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "bool",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "math.compare"
+    },
+    {
+      "canonical_type_name": "math.div",
+      "category": "Math",
+      "default_payload": {
+        "a": "",
+        "b": "",
+        "fallback": ""
+      },
+      "description": "Divides A / B as numbers (soft-cast to float).",
+      "display_name": "Divide",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "str",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "str",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the operation fails (e.g. non-numeric inputs, division by zero).",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "float",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "math.div"
+    },
+    {
+      "canonical_type_name": "math.mul",
+      "category": "Math",
+      "default_payload": {
+        "a": "",
+        "b": "",
+        "fallback": ""
+      },
+      "description": "Multiplies A * B as numbers (soft-cast to float).",
+      "display_name": "Multiply",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "str",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "str",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the operation fails (e.g. non-numeric inputs, division by zero).",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "float",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "math.mul"
+    },
+    {
+      "canonical_type_name": "math.sub",
+      "category": "Math",
+      "default_payload": {
+        "a": "",
+        "b": "",
+        "fallback": ""
+      },
+      "description": "Subtracts A - B as numbers (soft-cast to float).",
+      "display_name": "Subtract",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "str",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "str",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the operation fails (e.g. non-numeric inputs, division by zero).",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "float",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "math.sub"
+    },
+    {
+      "canonical_type_name": "text.concat",
+      "category": "Text",
+      "default_payload": {
+        "a": "",
+        "b": ""
+      },
+      "description": "Concatenates A and B as text.",
+      "display_name": "Concat Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "a",
+          "kind": "text",
+          "label": "A",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "b",
+          "kind": "text",
+          "label": "B",
+          "placeholder": "(optional if wired)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "a"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "b"
+        },
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text_out"
+        }
+      ],
+      "type_name": "text.concat"
+    },
+    {
+      "canonical_type_name": "text.format",
+      "category": "Text",
+      "default_payload": {
+        "template": ""
+      },
+      "description": "Formats a string using {var.key} placeholders resolved from current variables.",
+      "display_name": "Format Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Use {var.key} placeholders to substitute variable values. Use {{ and }} to escape braces.",
+          "key": "template",
+          "kind": "text",
+          "label": "Template",
+          "placeholder": "e.g. Affinity: {stats.affinity}"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        }
+      ],
+      "type_name": "text.format"
+    },
+    {
+      "canonical_type_name": "text.replace",
+      "category": "Text",
+      "default_payload": {
+        "new": "",
+        "old": "",
+        "text": ""
+      },
+      "description": "Replaces all occurrences of Old with New in Text.",
+      "display_name": "Replace Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Substring to replace.",
+          "key": "old",
+          "kind": "str",
+          "label": "Old",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Replacement string.",
+          "key": "new",
+          "kind": "str",
+          "label": "New",
+          "placeholder": "(optional if wired)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "old"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "new"
+        },
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text_out"
+        }
+      ],
+      "type_name": "text.replace"
+    },
+    {
+      "canonical_type_name": "text.split",
+      "category": "Text",
+      "default_payload": {
+        "fallback": "",
+        "index": "0",
+        "sep": "",
+        "text": ""
+      },
+      "description": "Splits Text by Separator and returns the part at Index.",
+      "display_name": "Split Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Separator to split on. Empty/blank uses whitespace splitting.",
+          "key": "sep",
+          "kind": "str",
+          "label": "Separator",
+          "placeholder": "e.g. \",\" (empty => whitespace split)"
+        },
+        {
+          "default": "0",
+          "help": "0-based index of the part to return.",
+          "key": "index",
+          "kind": "str",
+          "label": "Index",
+          "placeholder": "0"
+        },
+        {
+          "default": "",
+          "help": "Used if the split fails or index is out of range.",
+          "key": "fallback",
+          "kind": "text",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "sep"
+        },
+        {
+          "data_type": "int",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "index"
+        },
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text_out"
+        }
+      ],
+      "type_name": "text.split"
+    },
+    {
+      "canonical_type_name": "text.len",
+      "category": "Text",
+      "default_payload": {
+        "text": ""
+      },
+      "description": "Returns the length of Text.",
+      "display_name": "Text Length",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "(optional if wired)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        },
+        {
+          "data_type": "int",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "len"
+        }
+      ],
+      "type_name": "text.len"
+    },
+    {
+      "canonical_type_name": "text.trim",
+      "category": "Text",
+      "default_payload": {
+        "text": ""
+      },
+      "description": "Trims whitespace from the start and end of Text.",
+      "display_name": "Trim Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "(optional if wired)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        },
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text_out"
+        }
+      ],
+      "type_name": "text.trim"
+    },
+    {
+      "canonical_type_name": "vars.to_bool",
+      "category": "Type",
+      "default_payload": {
+        "fallback": "",
+        "value": ""
+      },
+      "description": "Casts an input value (data) into the target type.",
+      "display_name": "To Bool",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "value",
+          "kind": "str",
+          "label": "Value",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the cast fails.",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": "bool",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "vars.to_bool"
+    },
+    {
+      "canonical_type_name": "vars.to_float",
+      "category": "Type",
+      "default_payload": {
+        "fallback": "",
+        "value": ""
+      },
+      "description": "Casts an input value (data) into the target type.",
+      "display_name": "To Float",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "value",
+          "kind": "str",
+          "label": "Value",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the cast fails.",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": "float",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "vars.to_float"
+    },
+    {
+      "canonical_type_name": "vars.to_int",
+      "category": "Type",
+      "default_payload": {
+        "fallback": "",
+        "value": ""
+      },
+      "description": "Casts an input value (data) into the target type.",
+      "display_name": "To Int",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "value",
+          "kind": "str",
+          "label": "Value",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the cast fails.",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": "int",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "vars.to_int"
+    },
+    {
+      "canonical_type_name": "vars.to_text",
+      "category": "Type",
+      "default_payload": {
+        "fallback": "",
+        "value": ""
+      },
+      "description": "Casts an input value (data) into the target type.",
+      "display_name": "To Text",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Optional literal input used when nothing is connected.",
+          "key": "value",
+          "kind": "str",
+          "label": "Value",
+          "placeholder": "(optional if wired)"
+        },
+        {
+          "default": "",
+          "help": "Used if the cast fails.",
+          "key": "fallback",
+          "kind": "str",
+          "label": "Fallback",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": "text",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "vars.to_text"
+    },
+    {
+      "canonical_type_name": "ui.container",
+      "category": "UI",
+      "default_payload": {
+        "if": "",
+        "kind": "vbox",
+        "padding": 0.0,
+        "size": 0.0,
+        "spacing": 0.0
+      },
+      "description": "UI container node: vbox/hbox/panel/spacer (kind selects which fields apply).",
+      "display_name": "Container",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "vbox",
+          "help": "",
+          "key": "kind",
+          "kind": "str",
+          "label": "Kind",
+          "placeholder": "vbox | hbox | panel | spacer"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "spacing",
+          "kind": "float",
+          "label": "Spacing",
+          "placeholder": "e.g. 8"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "padding",
+          "kind": "float",
+          "label": "Padding",
+          "placeholder": "e.g. 12"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "size",
+          "kind": "float",
+          "label": "Size",
+          "placeholder": "(spacer) e.g. 16"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "if",
+          "kind": "str",
+          "label": "If",
+          "placeholder": "optional condition"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "ui.container"
+    },
+    {
+      "canonical_type_name": "ui.display",
+      "category": "UI",
+      "default_payload": {
+        "asset_root": "",
+        "fit": "contain",
+        "if": "",
+        "kind": "label",
+        "path": "",
+        "text": ""
+      },
+      "description": "UI display node: label or image (kind selects which fields apply).",
+      "display_name": "Display",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "label",
+          "help": "",
+          "key": "kind",
+          "kind": "str",
+          "label": "Kind",
+          "placeholder": "label | image"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "Label text"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "asset_root",
+          "kind": "path",
+          "label": "Asset Root",
+          "placeholder": "(set by Assets panel)"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "path",
+          "kind": "path",
+          "label": "Path",
+          "placeholder": "relative asset path"
+        },
+        {
+          "default": "contain",
+          "help": "",
+          "key": "fit",
+          "kind": "str",
+          "label": "Fit",
+          "placeholder": "contain | cover | stretch"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "if",
+          "kind": "str",
+          "label": "If",
+          "placeholder": "optional condition"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "ui.display"
+    },
+    {
+      "canonical_type_name": "ui.input",
+      "category": "UI",
+      "default_payload": {
+        "default": 0.0,
+        "default_bool": false,
+        "effects": [],
+        "effects_off": [],
+        "effects_on": [],
+        "if": "",
+        "key": "",
+        "kind": "button",
+        "max": 1.0,
+        "min": 0.0,
+        "options": [],
+        "step": 0.1,
+        "text": ""
+      },
+      "description": "UI input node: button/checkbox/slider/radio/dropdown (kind selects which fields apply).",
+      "display_name": "Input",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "button",
+          "help": "",
+          "key": "kind",
+          "kind": "str",
+          "label": "Kind",
+          "placeholder": "button | checkbox | slider | radio | dropdown"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "text",
+          "kind": "str",
+          "label": "Text",
+          "placeholder": "Label"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "key",
+          "kind": "str",
+          "label": "Var Key",
+          "placeholder": "e.g. flags.accepted"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "default",
+          "kind": "float",
+          "label": "Default",
+          "placeholder": "(slider) default value"
+        },
+        {
+          "default": false,
+          "help": "",
+          "key": "default_bool",
+          "kind": "bool",
+          "label": "Default (Bool)",
+          "placeholder": ""
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "min",
+          "kind": "float",
+          "label": "Min",
+          "placeholder": "e.g. 0"
+        },
+        {
+          "default": 1.0,
+          "help": "",
+          "key": "max",
+          "kind": "float",
+          "label": "Max",
+          "placeholder": "e.g. 1"
+        },
+        {
+          "default": 0.1,
+          "help": "",
+          "key": "step",
+          "kind": "float",
+          "label": "Step",
+          "placeholder": "e.g. 0.1"
+        },
+        {
+          "default": [],
+          "help": "Only used for radio/dropdown. Each string becomes an option in order.",
+          "key": "options",
+          "kind": "str_list",
+          "label": "Options",
+          "placeholder": "(radio/dropdown options)"
+        },
+        {
+          "default": [],
+          "help": "Effects to apply when this input is activated (button) or used (slider/radio/dropdown).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "effects",
+          "label": "Effects",
+          "placeholder": "(optional)"
+        },
+        {
+          "default": [],
+          "help": "Checkbox only: effects to apply when the checkbox is checked.",
+          "key": "effects_on",
+          "kind": "effects",
+          "label": "Effects (On)",
+          "placeholder": "(checkbox only)"
+        },
+        {
+          "default": [],
+          "help": "Checkbox only: effects to apply when the checkbox is unchecked.",
+          "key": "effects_off",
+          "kind": "effects",
+          "label": "Effects (Off)",
+          "placeholder": "(checkbox only)"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "if",
+          "kind": "str",
+          "label": "If",
+          "placeholder": "optional condition"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "ui",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "ui.input"
+    },
+    {
+      "canonical_type_name": "ui.merge",
+      "category": "UI",
+      "default_payload": {
+        "effects": [],
+        "mode": "upstream",
+        "stack": "a",
+        "title": "",
+        "widget": {
+          "children": [],
+          "type": "vbox"
+        }
+      },
+      "description": "Merges a UI widget onto a named z-order stack; top of stack can be interactive.",
+      "display_name": "Merge UI (Stack)",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "a",
+          "help": "",
+          "key": "stack",
+          "kind": "str",
+          "label": "Stack",
+          "placeholder": "e.g. a"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "title",
+          "kind": "str",
+          "label": "Title",
+          "placeholder": "optional"
+        },
+        {
+          "default": "upstream",
+          "help": "",
+          "key": "mode",
+          "kind": "str",
+          "label": "Mode",
+          "placeholder": "upstream | schema"
+        },
+        {
+          "default": {
+            "children": [],
+            "type": "vbox"
+          },
+          "help": "",
+          "key": "widget",
+          "kind": "json",
+          "label": "Widget (JSON)",
+          "placeholder": "{\"type\": \"vbox\", \"children\": []}"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs (after merging UI, before continuing).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "json",
+          "label": "Effects",
+          "placeholder": "[\n  {\"add\": {\"stats.time\": 1}}\n]"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "ui",
+          "max_in": null,
+          "name": "ui"
+        }
+      ],
+      "type_name": "ui.merge"
+    },
+    {
+      "canonical_type_name": "util.set_property",
+      "category": "Utility",
+      "default_payload": {
+        "effects": [],
+        "height": 0.0,
+        "master": 1.0,
+        "music": 1.0,
+        "mute": false,
+        "property": "window",
+        "scale": 1.0,
+        "width": 0.0
+      },
+      "description": "Sets utility/runtime settings (property selects which fields apply).",
+      "display_name": "Set Utility Property",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "window",
+          "help": "",
+          "key": "property",
+          "kind": "str",
+          "label": "Property",
+          "placeholder": "window | ui_scale | audio"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "width",
+          "kind": "float",
+          "label": "Width",
+          "placeholder": "e.g. 960"
+        },
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "height",
+          "kind": "float",
+          "label": "Height",
+          "placeholder": "e.g. 540"
+        },
+        {
+          "default": 1.0,
+          "help": "",
+          "key": "scale",
+          "kind": "float",
+          "label": "Scale",
+          "placeholder": "1.0"
+        },
+        {
+          "default": false,
+          "help": "",
+          "key": "mute",
+          "kind": "bool",
+          "label": "Mute",
+          "placeholder": ""
+        },
+        {
+          "default": 1.0,
+          "help": "",
+          "key": "master",
+          "kind": "float",
+          "label": "Master Volume",
+          "placeholder": "0.0 - 1.0"
+        },
+        {
+          "default": 1.0,
+          "help": "",
+          "key": "music",
+          "kind": "float",
+          "label": "Music Volume",
+          "placeholder": "0.0 - 1.0"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs.\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "json",
+          "label": "Effects",
+          "placeholder": "[\n  {\"set\": {\"audio.mute\": false}}\n]"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "width"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "height"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "scale"
+        },
+        {
+          "data_type": "bool",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "mute"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "master"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "music"
+        }
+      ],
+      "type_name": "util.set_property"
+    },
+    {
+      "canonical_type_name": "util.sleep",
+      "category": "Utility",
+      "default_payload": {
+        "ticks": 0.0
+      },
+      "description": "Waits N ticks (0 means wait 1 tick). Useful for timed transitions and step-based animation.",
+      "display_name": "Sleep (Ticks)",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": 0.0,
+          "help": "",
+          "key": "ticks",
+          "kind": "float",
+          "label": "Ticks",
+          "placeholder": "0 = 1 tick"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "util.sleep"
+    },
+    {
+      "canonical_type_name": "vars.value",
+      "category": "Vars",
+      "default_payload": {
+        "as": "auto",
+        "key": ""
+      },
+      "description": "Outputs the current value of a variable as a data connection.",
+      "display_name": "Get Var",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Reads the scoped value (local if defined for this script, otherwise global).",
+          "key": "key",
+          "kind": "str",
+          "label": "Var Key",
+          "placeholder": "e.g. stats.affinity"
+        },
+        {
+          "default": "auto",
+          "help": "Optional soft cast at read time; auto uses the stored value.",
+          "key": "as",
+          "kind": "str",
+          "label": "As Type",
+          "placeholder": "auto | int | float | bool | text"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": "auto",
+          "direction": "out",
+          "kind": "data",
+          "max_in": 1,
+          "name": "value"
+        }
+      ],
+      "type_name": "vars.value"
+    },
+    {
+      "canonical_type_name": "vars.get",
+      "category": "Vars",
+      "default_payload": {
+        "key": ""
+      },
+      "description": "Emit a status line with the current value of a variable (preview/debug).",
+      "display_name": "Print Var",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Reads the scoped value (local if defined for this script, otherwise global).",
+          "key": "key",
+          "kind": "str",
+          "label": "Var Key",
+          "placeholder": "e.g. flags.seen_intro"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        }
+      ],
+      "type_name": "vars.get"
+    },
+    {
+      "canonical_type_name": "vars.set",
+      "category": "Vars",
+      "default_payload": {
+        "key": "",
+        "value": ""
+      },
+      "description": "Set a variable (local if defined for this script, otherwise global).",
+      "display_name": "Set Var",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Variable key. If this key exists in locals for the active script, it writes local; otherwise writes global.",
+          "key": "key",
+          "kind": "str",
+          "label": "Var Key",
+          "placeholder": "e.g. flags.seen_intro"
+        },
+        {
+          "default": "",
+          "help": "String is parsed into a value. Supported literals: true/false, null/none, ints, floats, quoted strings; otherwise treated as a raw string.",
+          "key": "value",
+          "kind": "str",
+          "label": "Value",
+          "placeholder": "e.g. true | 3 | 3.5 | null | \"hello\""
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "value"
+        }
+      ],
+      "type_name": "vars.set"
+    },
+    {
+      "canonical_type_name": "vars.branch",
+      "category": "Vars",
+      "default_payload": {
+        "effects": [],
+        "key": "",
+        "op": "==",
+        "value": ""
+      },
+      "description": "Structured conditional branch without typing expressions.",
+      "display_name": "Var Branch",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "Reads the scoped value (local if defined for this script, otherwise global).",
+          "key": "key",
+          "kind": "str",
+          "label": "Var Key",
+          "placeholder": "e.g. stats.affinity"
+        },
+        {
+          "default": "==",
+          "help": "For >,>=,<,<= both sides must be numeric (coerced via float) or the comparison is false.",
+          "key": "op",
+          "kind": "str",
+          "label": "Operator",
+          "placeholder": "== | != | > | >= | < | <="
+        },
+        {
+          "default": "",
+          "help": "Parsed using the same rules as Set Var (numbers/bools/null/quoted strings).",
+          "key": "value",
+          "kind": "str",
+          "label": "Compare To",
+          "placeholder": "e.g. 3"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs (before choosing the outgoing edge).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "json",
+          "label": "Effects",
+          "placeholder": "[\n  {\"set\": {\"flags.seen_intro\": true}}\n]"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out2"
+        }
+      ],
+      "type_name": "vars.branch"
+    },
+    {
+      "canonical_type_name": "vn.dialog",
+      "category": "VN",
+      "default_payload": {
+        "choices": [],
+        "effects": [],
+        "speaker": "",
+        "text": ""
+      },
+      "description": "Displays dialog text and waits for user input. Optional Choices map (by order) to outgoing edges.",
+      "display_name": "Dialog",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "",
+          "help": "",
+          "key": "speaker",
+          "kind": "str",
+          "label": "Speaker",
+          "placeholder": "e.g. Alice"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "text",
+          "kind": "text",
+          "label": "Text",
+          "placeholder": "Dialog text"
+        },
+        {
+          "default": [],
+          "help": "Optional choice list. Each choice maps (by order) to outgoing flow edges.\n\nRules:\n- 1st choice -> 1st outgoing edge, 2nd -> 2nd, etc.\n- If a choice has an 'If' condition and it evaluates false, it is hidden.\n- If no visible choices remain, the dialog becomes a simple 'continue' prompt.\n\nAdvanced: each choice can carry its own effects (not exposed in the basic editor yet).",
+          "key": "choices",
+          "kind": "choices",
+          "label": "Choices",
+          "placeholder": "(optional)"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply when this dialog is shown (before waiting).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "effects",
+          "label": "Effects",
+          "placeholder": "(optional)"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "speaker"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "text"
+        }
+      ],
+      "type_name": "vn.dialog"
+    },
+    {
+      "canonical_type_name": "vn.set_property",
+      "category": "VN",
+      "default_payload": {
+        "asset_root": "",
+        "effects": [],
+        "loop": false,
+        "path": "",
+        "property": "background",
+        "transition": "instant",
+        "transition_ticks": 12.0,
+        "volume": 1.0
+      },
+      "description": "Sets VN background or sound (property selects which fields apply).",
+      "display_name": "Set VN Property",
+      "exposed_in_palette": true,
+      "is_canonical": true,
+      "params": [
+        {
+          "default": "background",
+          "help": "",
+          "key": "property",
+          "kind": "str",
+          "label": "Property",
+          "placeholder": "background | sound"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "asset_root",
+          "kind": "path",
+          "label": "Asset Root",
+          "placeholder": "(set by Assets panel)"
+        },
+        {
+          "default": "",
+          "help": "",
+          "key": "path",
+          "kind": "path",
+          "label": "Path",
+          "placeholder": "relative asset path"
+        },
+        {
+          "default": "instant",
+          "help": "",
+          "key": "transition",
+          "kind": "text",
+          "label": "Transition",
+          "placeholder": "instant | crossfade (background only)"
+        },
+        {
+          "default": 12.0,
+          "help": "",
+          "key": "transition_ticks",
+          "kind": "float",
+          "label": "Transition Ticks",
+          "placeholder": "crossfade duration in ticks (background only)"
+        },
+        {
+          "default": false,
+          "help": "",
+          "key": "loop",
+          "kind": "bool",
+          "label": "Loop",
+          "placeholder": ""
+        },
+        {
+          "default": 1.0,
+          "help": "",
+          "key": "volume",
+          "kind": "float",
+          "label": "Volume",
+          "placeholder": "0.0 - 1.0"
+        },
+        {
+          "default": [],
+          "help": "Optional effects to apply immediately when this node runs (before continuing).\n\nSupported effect shapes (advanced):\n- add: {\"add\": {\"some.number\": 1}}\n- set: {\"set\": {\"flags.done\": true}}",
+          "key": "effects",
+          "kind": "json",
+          "label": "Effects",
+          "placeholder": "[\n  {\"set\": {\"flow.music\": \"theme\"}}\n]"
+        }
+      ],
+      "sockets": [
+        {
+          "data_type": null,
+          "direction": "in",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "in"
+        },
+        {
+          "data_type": null,
+          "direction": "out",
+          "kind": "flow",
+          "max_in": 1,
+          "name": "out"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "path"
+        },
+        {
+          "data_type": "text",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "transition"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "transition_ticks"
+        },
+        {
+          "data_type": "bool",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "loop"
+        },
+        {
+          "data_type": "float",
+          "direction": "in",
+          "kind": "data",
+          "max_in": 1,
+          "name": "volume"
+        }
+      ],
+      "type_name": "vn.set_property"
+    }
+  ]
+}

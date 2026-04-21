@@ -1,0 +1,51 @@
+# macOS
+.DS_Store
+._*
+
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Build / distribution
+build/
+dist/
+dist_upload/
+*.spec.bak
+*.egg-info/
+wheels/
+pip-wheel-metadata/
+
+# PyInstaller intermediates
+*.toc
+*.pkg
+
+# Project-local archives (too large for git; generated snapshots)
+floweditor.zip
+
+# IDE / editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment files
+.env
+.env.local
+
+# Logs
+*.log

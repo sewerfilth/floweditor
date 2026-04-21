@@ -1,0 +1,13 @@
+digraph A {
+  node [shape=box,fontsize=12];
+  Payload [label="Node payload\n(asset_root, path)"];
+  Resolver [label="Runner.resolve_asset_path"];
+  ProjectDir [label="Project directory"];
+  FS [label="Filesystem path"];
+  None [shape=plaintext,label="None (missing)"];
+
+  Payload -> Resolver;
+  Resolver -> ProjectDir [label="relative -> join"];
+  Resolver -> FS [label="absolute -> use"];
+  Resolver -> None [label="not found -> None"];
+}

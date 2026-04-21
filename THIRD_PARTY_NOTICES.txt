@@ -1,0 +1,12 @@
+Third-party libraries and licenses
+
+This project bundles or depends on the following third-party libraries. Please
+see their respective licenses for details.
+
+- PySide6 (Qt for Python) — LGPL/Commercial
+- pygame — LGPL-like / permissive
+- Pillow — HPND-compatible
+- PyInstaller and hooks — MIT-style
+
+If you redistribute this project, include the above third-party licenses as
+required by their terms.

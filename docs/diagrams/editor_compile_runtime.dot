@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  node [shape=box,fontsize=12];
+  Editor [label="Editor UI\n(Flow Editor)"];
+  ProjectFile [shape=note,label=".flow.json\nProject File"];
+  PreviewPanel [label="Preview Panel"];
+  Compiler [label="compile_project\n(Compiler)"];
+  Runtime [label="Runtime\n(VNRunner)"];
+  Renderer [label="PygameVNView\nRenderer"];
+  Persistence [shape=cylinder,label="Persistence\n(savegame_io)"];
+  User [shape=oval,label="User"];
+
+  Editor -> ProjectFile [label="save/export"];
+  Editor -> PreviewPanel [label="preview"];
+  PreviewPanel -> Compiler [label="compile_project"];
+  Compiler -> Runtime [label="Runtime IR"];
+  Runtime -> Renderer [label="Actions"];
+  Renderer -> User [label="render"];
+  Runtime -> Persistence [label="save/load"];
+}

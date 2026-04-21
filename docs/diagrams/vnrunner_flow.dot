@@ -1,0 +1,21 @@
+digraph VN {
+  node [shape=box,fontsize=12];
+  Start [label="Current Node"];
+  Next [label="Advance -> Next Node"];
+  Dialog [label="Dialog -> DialogAction / ChoiceAction"];
+  SetBG [label="SetBackground -> resolve asset -> SetBackgroundAction"];
+  SetSound [label="SetSound -> resolve asset -> SetSoundAction"];
+  Branch [label="Branch -> evaluate expr / data input"];
+  Call [label="Call/Jump/Precomp -> change script / push frame"];
+  SaveLoad [label="Save/Load -> persistence"];
+
+  Start -> Next [label="Start/Boundary"];
+  Start -> Dialog [label="Dialog"];
+  Start -> SetBG [label="SetBackground"];
+  Start -> SetSound [label="SetSound"];
+  Start -> Branch [label="Branch"];
+  Start -> Call [label="Call/Jump/Precomp"];
+  Start -> SaveLoad [label="Save/Load"];
+  Dialog -> Next [label="Continue (space/click)"];
+  Dialog -> Branch [label="Choice -> choose(index)"];
+}

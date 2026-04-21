@@ -1,0 +1,4 @@
+- Keep changes minimal and consistent with existing style.
+- Do not add example nodes; only provide scaffolding and APIs.
+- Prefer PySide6 (Qt Widgets) and QGraphicsScene/QGraphicsView for the canvas.
+- Save/load should use JSON and be resilient to unknown node types.
